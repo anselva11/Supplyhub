@@ -1,9 +1,23 @@
 "use client";
 
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { Search, MapPin, Grid, Briefcase, ChevronDown } from "lucide-react";
 
 export default function CategorySection() {
+  const router = useRouter();
+  const [searchQuery, setSearchQuery] = useState("");
+  const [searchType, setSearchType] = useState("products");
+
+  const handleSearch = () => {
+    if (searchType === "products") {
+      router.push(`/products?q=${encodeURIComponent(searchQuery)}`);
+    } else {
+      router.push(`/suppliers?q=${encodeURIComponent(searchQuery)}`);
+    }
+  };
   const categories = [
     { name: "Food Ingredients", icon: "🌾", count: "12,000+" },
     { name: "Packaging", icon: "📦", count: "8,500+" },
@@ -38,6 +52,9 @@ export default function CategorySection() {
               <input 
                 type="text" 
                 placeholder="What are you looking for?" 
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
                 className="bg-transparent border-none outline-none w-full text-slate-700 placeholder-slate-400"
               />
             </div>
@@ -58,19 +75,34 @@ export default function CategorySection() {
           <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
             <div className="flex items-center gap-6 text-sm">
               <label className="flex items-center gap-2 cursor-pointer">
-                <input type="radio" name="searchType" className="text-blue-600 focus:ring-blue-500" defaultChecked />
+                <input 
+                  type="radio" 
+                  name="searchType" 
+                  checked={searchType === "products"}
+                  onChange={() => setSearchType("products")}
+                  className="text-blue-600 focus:ring-blue-500" 
+                />
                 <span className="text-slate-600 font-medium">Products</span>
               </label>
               <label className="flex items-center gap-2 cursor-pointer">
-                <input type="radio" name="searchType" className="text-blue-600 focus:ring-blue-500" />
+                <input 
+                  type="radio" 
+                  name="searchType" 
+                  checked={searchType === "suppliers"}
+                  onChange={() => setSearchType("suppliers")}
+                  className="text-blue-600 focus:ring-blue-500" 
+                />
                 <span className="text-slate-600 font-medium">Suppliers</span>
               </label>
             </div>
             <div className="flex gap-4 w-full sm:w-auto">
-              <button className="flex-1 sm:flex-none bg-slate-100 hover:bg-slate-200 text-slate-700 px-6 py-3 rounded-xl font-semibold transition-colors">
+              <Link href="/request-quotation" className="flex-1 sm:flex-none text-center bg-slate-100 hover:bg-slate-200 text-slate-700 px-6 py-3 rounded-xl font-semibold transition-colors">
                 Request Quotation
-              </button>
-              <button className="flex-1 sm:flex-none bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl font-semibold shadow-md shadow-blue-500/20 transition-all hover:-translate-y-0.5">
+              </Link>
+              <button 
+                onClick={handleSearch}
+                className="flex-1 sm:flex-none bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl font-semibold shadow-md shadow-blue-500/20 transition-all hover:-translate-y-0.5"
+              >
                 Search
               </button>
             </div>

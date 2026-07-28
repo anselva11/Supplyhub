@@ -97,9 +97,9 @@ export default function RfqWorkflowSection() {
         </div>
 
         <div className="mt-20 text-center">
-          <button className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-xl text-lg font-semibold transition-all shadow-lg shadow-blue-600/30 hover:-translate-y-1 inline-flex items-center gap-2">
+          <a href="mailto:contact@supplyhub.com?subject=Submit%20Your%20First%20RFQ" className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-xl text-lg font-semibold transition-all shadow-lg shadow-blue-600/30 hover:-translate-y-1 inline-flex items-center gap-2">
             Submit Your First RFQ <ArrowRight size={20} />
-          </button>
+          </a>
         </div>
       </div>
     </section>

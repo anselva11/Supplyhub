@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, Search, TrendingUp, Users, Package, ShieldCheck } from "lucide-react";
 
@@ -47,15 +48,15 @@ export default function HeroSection() {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start w-full max-w-md lg:max-w-none mx-auto lg:mx-0">
-            <button className="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-xl text-lg font-semibold transition-all shadow-lg shadow-blue-600/30 hover:shadow-blue-600/50 hover:-translate-y-1">
+            <Link href="/suppliers" className="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-xl text-lg font-semibold transition-all shadow-lg shadow-blue-600/30 hover:shadow-blue-600/50 hover:-translate-y-1">
               <Search size={20} /> Find Suppliers
-            </button>
-            <button className="flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 px-8 py-4 rounded-xl text-lg font-semibold transition-all backdrop-blur-sm hover:-translate-y-1">
+            </Link>
+            <Link href="/become-supplier" className="flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 px-8 py-4 rounded-xl text-lg font-semibold transition-all backdrop-blur-sm hover:-translate-y-1">
               Become Supplier
-            </button>
-            <button className="flex items-center justify-center gap-2 text-white hover:text-emerald-400 font-medium px-4 py-4 transition-colors group">
+            </Link>
+            <Link href="/products" className="flex items-center justify-center gap-2 text-white hover:text-emerald-400 font-medium px-4 py-4 transition-colors group">
               Browse Products <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-            </button>
+            </Link>
           </div>
         </motion.div>
 
@@ -90,9 +91,13 @@ export default function HeroSection() {
           <p className="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-6">Trusted by industries across Indonesia</p>
           <div className="flex flex-wrap justify-center lg:justify-start gap-4 md:gap-8">
             {industries.map((industry, i) => (
-              <div key={i} className="px-4 py-2 bg-white/5 border border-white/10 rounded-lg backdrop-blur-sm text-slate-300 text-sm font-medium hover:bg-white/10 transition-colors cursor-pointer">
+              <Link 
+                key={i} 
+                href={`/products?category=${encodeURIComponent(industry)}`}
+                className="px-4 py-2 bg-white/5 border border-white/10 rounded-lg backdrop-blur-sm text-slate-300 text-sm font-medium hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+              >
                 {industry}
-              </div>
+              </Link>
             ))}
           </div>
         </motion.div>

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { Truck, Calculator, Map, ShieldCheck, Wallet, CheckCircle, ArrowRight, Star } from "lucide-react";
 
@@ -164,12 +165,12 @@ export default function LogisticsAndMoreSection() {
             Ready to transform your procurement?
           </h2>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="bg-white hover:bg-slate-50 text-blue-700 px-8 py-4 rounded-xl text-lg font-bold transition-all shadow-xl hover:-translate-y-1">
+            <Link href="/suppliers" className="inline-block bg-white hover:bg-slate-50 text-blue-700 px-8 py-4 rounded-xl text-lg font-bold transition-all shadow-xl hover:-translate-y-1">
               Find Suppliers Now
-            </button>
-            <button className="bg-transparent hover:bg-blue-700/50 border-2 border-white text-white px-8 py-4 rounded-xl text-lg font-bold transition-all hover:-translate-y-1">
+            </Link>
+            <Link href="/become-supplier" className="inline-block bg-transparent hover:bg-blue-700/50 border-2 border-white text-white px-8 py-4 rounded-xl text-lg font-bold transition-all hover:-translate-y-1">
               Become a Supplier
-            </button>
+            </Link>
           </div>
         </div>
       </section>

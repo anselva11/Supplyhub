@@ -9,7 +9,7 @@ export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   return (
-    <header className="fixed w-full top-0 z-50 glass border-b border-gray-200/50">
+    <header className="absolute w-full top-0 z-50 glass border-b border-gray-200/50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           {/* Logo */}
@@ -26,13 +26,13 @@ export default function Header() {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex space-x-8 items-center">
-            <Link href="#" className="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors">
+            <Link href="/suppliers" className="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors">
               Find Suppliers
             </Link>
-            <Link href="#" className="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors">
+            <Link href="/products" className="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors">
               Browse Products
             </Link>
-            <Link href="#" className="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors">
+            <Link href="/become-supplier" className="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors">
               Become Supplier
             </Link>
             <div className="flex items-center gap-4 ml-4">
@@ -41,7 +41,7 @@ export default function Header() {
               </Link>
               <div className="h-6 w-px bg-slate-200"></div>
               <Link
-                href="#"
+                href="/sign-in"
                 className="text-sm font-medium text-slate-900 hover:text-blue-600 transition-colors flex items-center gap-2"
               >
                 <User size={18} />
@@ -78,17 +78,17 @@ export default function Header() {
             className="md:hidden bg-white border-b border-gray-100 overflow-hidden"
           >
             <div className="px-4 pt-2 pb-6 space-y-4 shadow-lg">
-              <Link href="#" className="block px-3 py-2 text-base font-medium text-slate-700 hover:text-blue-600 hover:bg-slate-50 rounded-md">
+              <Link href="/suppliers" className="block px-3 py-2 text-base font-medium text-slate-700 hover:text-blue-600 hover:bg-slate-50 rounded-md">
                 Find Suppliers
               </Link>
-              <Link href="#" className="block px-3 py-2 text-base font-medium text-slate-700 hover:text-blue-600 hover:bg-slate-50 rounded-md">
+              <Link href="/products" className="block px-3 py-2 text-base font-medium text-slate-700 hover:text-blue-600 hover:bg-slate-50 rounded-md">
                 Browse Products
               </Link>
-              <Link href="#" className="block px-3 py-2 text-base font-medium text-slate-700 hover:text-blue-600 hover:bg-slate-50 rounded-md">
+              <Link href="/become-supplier" className="block px-3 py-2 text-base font-medium text-slate-700 hover:text-blue-600 hover:bg-slate-50 rounded-md">
                 Become Supplier
               </Link>
               <div className="pt-4 border-t border-gray-100 flex flex-col gap-3 px-3">
-                <Link href="#" className="flex items-center gap-2 text-base font-medium text-slate-700">
+                <Link href="/sign-in" className="flex items-center gap-2 text-base font-medium text-slate-700">
                   <User size={20} /> Sign In
                 </Link>
                 <Link href="#" className="w-full text-center bg-blue-600 text-white px-4 py-3 rounded-xl font-medium shadow-md">
