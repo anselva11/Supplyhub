@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
+import logoImg from "@/assets/logo1.png";
 import { Menu, X, Search, User } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -15,12 +17,7 @@ export default function Header() {
           {/* Logo */}
           <div className="flex-shrink-0 flex items-center gap-2">
             <Link href="/" className="flex items-center gap-2">
-              <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold text-xl">
-                S
-              </div>
-              <span className="font-heading font-bold text-2xl text-slate-900 tracking-tight">
-                Supply<span className="text-blue-600">Hub</span>
-              </span>
+              <Image src={logoImg} alt="SupplyHub Logo" className="h-12 w-auto" />
             </Link>
           </div>
 

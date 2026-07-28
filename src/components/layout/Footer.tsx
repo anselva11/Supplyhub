@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Image from "next/image";
+import logoImg from "@/assets/logo1.png";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -9,12 +11,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
           <div className="lg:col-span-2">
             <Link href="/" className="flex items-center gap-2 mb-4">
-              <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold text-xl">
-                S
-              </div>
-              <span className="font-heading font-bold text-2xl text-white tracking-tight">
-                Supply<span className="text-blue-500">Hub</span>
-              </span>
+              <Image src={logoImg} alt="SupplyHub Logo" className="h-12 w-auto" />
             </Link>
             <p className="text-slate-400 mb-6 max-w-sm">
               Connecting SMEs with Trusted Manufacturers. Helping Indonesian SMEs procure raw materials safely, transparently, and efficiently.
